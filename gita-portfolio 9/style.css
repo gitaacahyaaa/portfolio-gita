@@ -307,46 +307,25 @@ dialog[open] { grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr); grid-
   .modal__info { align-self:stretch; max-height:none; padding:22px 22px 28px; border-left:0; border-top:1px solid rgba(240,233,220,.16); background:linear-gradient(180deg,rgba(240,233,220,.035),transparent 80%); }
 }
 
-/* Mobile home: keep the desktop layered look and stack the title down the portrait. */
+/* Phone hero: centred portrait between the filled title and its outline. */
 @media (max-width: 600px) {
   .hero__stage { margin-inline: calc(var(--pad) * -1); }
   .hero__photo {
     top: auto;
     bottom: 0;
-    height: 72%;
-    max-height: 72%;
+    left: 50%;
+    height: 68%;
+    max-height: 68%;
     max-width: 82%;
     object-fit: contain;
     object-position: center bottom;
+    transform: translateX(-50%);
     -webkit-mask-image: linear-gradient(#000 88%, transparent);
     mask-image: linear-gradient(#000 88%, transparent);
   }
   .hero__word {
     top: 50%;
     bottom: auto;
-    left: 24%;
-    right: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transform: translate(-50%, -50%);
-    font: 400 clamp(48px, 15vw, 66px)/.78 var(--display);
-    letter-spacing: -.035em;
-  }
-  .hero__char { display: block; line-height: .78; }
-  .hero__word--outline { -webkit-text-stroke-width: 1px; }
-}
-
-/* Phone refinements (max-width 600px only; desktop and tablet are untouched).
-   Huge centred PORT / FOLIO in two lines, layered over a smaller portrait. */
-@media (max-width: 600px) {
-  .hero__photo {
-    height: 56%;
-    max-height: 56%;
-    max-width: 80%;
-  }
-  .hero__word {
-    top: 50%;
     left: 50%;
     right: auto;
     transform: translate(-50%, -50%);
@@ -362,9 +341,8 @@ dialog[open] { grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr); grid-
   }
   .hero__char { display: block; line-height: .88; }
   .hero__word--outline { -webkit-text-stroke-width: 1.5px; }
-  /* Before the script splits the word into letters, wrap it the same way (PORT / FOLIO) so nothing jumps. */
+  /* Keep the title wrapped while the page text is being initialized. */
   .hero__word:not(:has(.hero__char)) { display: block; text-align: center; white-space: normal; overflow-wrap: anywhere; }
-
   .skills__body { padding-top: 22px; }
   .thanks { margin-bottom: 12px; }
 }
