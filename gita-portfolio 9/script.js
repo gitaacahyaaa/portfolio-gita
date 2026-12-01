@@ -144,11 +144,32 @@ function fitHero() {
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitHero);
 addEventListener("resize", fitHero);
 
-/* Reveal the portrait smoothly as the page starts scrolling. */
+/* Hold the first scroll while the portrait rises into view. */
 const heroPhoto = $(".hero__photo");
-function revealPortraitOnScroll() {
+const portraitScrollLock = document.documentElement;
+let portraitIsRevealing = false;
+function revealPortraitBeforeScroll(event) {
+  if (portraitIsRevealing) {
+    if (event.cancelable) event.preventDefault();
+    return;
+  }
+  portraitIsRevealing = true;
+  if (event.cancelable) event.preventDefault();
   heroPhoto?.classList.add("is-visible");
-  removeEventListener("scroll", revealPortraitOnScroll);
+  setTimeout(() => {
+    portraitScrollLock.classList.remove("portrait-pending");
+    removeEventListener("wheel", revealPortraitBeforeScroll, true);
+    removeEventListener("touchmove", revealPortraitBeforeScroll, true);
+    removeEventListener("keydown", handlePortraitKeydown, true);
+  }, 2000);
 }
-if (window.scrollY > 0) revealPortraitOnScroll();
-else addEventListener("scroll", revealPortraitOnScroll, { passive: true, once: true });
+function handlePortraitKeydown(event) {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) revealPortraitBeforeScroll(event);
+}
+if (window.scrollY > 0) heroPhoto?.classList.add("is-visible");
+else {
+  portraitScrollLock.classList.add("portrait-pending");
+  addEventListener("wheel", revealPortraitBeforeScroll, { capture: true, passive: false });
+  addEventListener("touchmove", revealPortraitBeforeScroll, { capture: true, passive: false });
+  addEventListener("keydown", handlePortraitKeydown, true);
+}
