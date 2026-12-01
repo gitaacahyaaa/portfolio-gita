@@ -143,3 +143,12 @@ function fitHero() {
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitHero);
 addEventListener("resize", fitHero);
+
+/* Reveal the portrait smoothly as the page starts scrolling. */
+const heroPhoto = $(".hero__photo");
+function revealPortraitOnScroll() {
+  heroPhoto?.classList.add("is-visible");
+  removeEventListener("scroll", revealPortraitOnScroll);
+}
+if (window.scrollY > 0) revealPortraitOnScroll();
+else addEventListener("scroll", revealPortraitOnScroll, { passive: true, once: true });
