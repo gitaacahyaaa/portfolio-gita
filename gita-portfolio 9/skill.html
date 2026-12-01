@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Skill projects — Gita Cahya</title>
+  <meta name="description" content="Projects by skill from Gita Cahya's portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="slide skillpage" id="skill" data-next="index.html#skills">
+    <div class="main skillpage__body">
+      <a class="pill pill--line back" href="index.html#skills" data-k="skill_back_label">Back to tech stack</a>
+      <h1 class="display" id="skName"></h1>
+      <ul class="plist" id="skList"></ul>
+    </div>
+  </section>
+
+  <dialog id="modal" aria-labelledby="mTitle">
+    <button class="modal__close" id="mClose" aria-label="Close project details" data-aria-k="modal_close_label">×</button>
+    <section class="project-gallery" aria-label="Project photos">
+      <div class="gallery-track" id="galleryTrack" tabindex="0"></div>
+      <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Previous photo">‹</button>
+      <button class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Next photo">›</button>
+      <div class="gallery-footer"><div class="gallery-dots" id="galleryDots"></div><span id="galleryCount" aria-live="polite"></span></div>
+    </section>
+    <div class="modal__info">
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div class="tags" id="mTags"></div>
+      <a class="pill pill--fill" id="mLink" target="_blank" rel="noopener" data-k="modal_demo_label">View demo</a>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

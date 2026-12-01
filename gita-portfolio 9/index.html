@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gita Cahya — Portfolio</title>
+  <meta name="description" content="Portfolio of Gita Cahya: web apps, games, and Arduino projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="preload" as="image" href="images/gita.webp" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <section class="slide hero" id="home" data-right="Informatics Education Student">
+    <div class="hero__stage">
+      <h1 class="hero__word hero__word--fill" data-k="hero_title" aria-label="Portfolio">PORTFOLIO</h1>
+      <img class="hero__photo" data-photo src="images/gita.webp" alt="Gita Cahya" width="700" height="1200"
+        fetchpriority="high" />
+      <span class="hero__word hero__word--outline" aria-hidden="true">PORTFOLIO</span>
+    </div>
+  </section>
+
+  <section class="slide toc" id="contents">
+    <div class="main toc__body">
+      <div>
+        <h2 class="display" data-k="toc_heading">Table of contents</h2>
+        <p class="note" data-k="toc_text">Web apps, games, and a few Arduino circuits I built while studying Informatics
+          Education. Pick a section to jump straight to it.</p>
+      </div>
+      <nav class="pills" aria-label="Sections">
+        <a class="pill pill--line" href="#introduction" data-k="toc_intro_label">Introduction</a>
+        <a class="pill pill--fill" href="#about" data-k="toc_about_label">About me</a>
+        <a class="pill pill--line" href="#skills" data-k="toc_skills_label">Tech stack</a>
+        <a class="pill pill--fill" href="#projects" data-k="toc_projects_label">Project portfolio</a>
+        <a class="pill pill--line" href="#contact" data-k="toc_contact_label">Contact</a>
+        <a class="pill pill--fill" href="#contact" data-k="toc_thanks_label">Thank you</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="slide intro" id="introduction">
+    <div class="main intro__body">
+      <div class="intro__stage">
+        <div class="intro__band"><img data-intro-photo src="images/gita.webp" alt="" width="700" height="1200"
+            loading="lazy" decoding="async" /></div>
+        <ul class="orbit orbit--l" id="orbitL"></ul>
+        <ul class="orbit orbit--r" id="orbitR"></ul>
+        <h2 class="display intro__title" data-k="intro_heading">Introduction</h2>
+      </div>
+      <p class="note" data-k="intro_text">Hi, I'm Gita.</p>
+    </div>
+  </section>
+
+  <section class="slide about" id="about">
+    <div class="main split">
+      <h2 class="display" data-k="about_heading">About me</h2>
+      <div class="copy">
+        <p data-k="about_1"></p>
+        <p data-k="about_2"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide skills" id="skills">
+    <div class="main skills__body">
+      <div>
+        <h2 class="display" data-k="skills_heading">Tech stack</h2>
+        <p class="note" data-k="skills_note">Tap a skill to see where I used it.</p>
+      </div>
+      <div class="cloud" id="cloud"></div>
+    </div>
+  </section>
+
+  <section class="slide projects" id="projects">
+    <div class="main projects__body">
+      <h2 class="display" data-k="projects_heading">Project portfolio</h2>
+      <ul class="plist" id="allList"></ul>
+    </div>
+  </section>
+
+  <section class="slide contact" id="contact" data-next="#home">
+    <div class="main contact__body">
+      <div class="split">
+        <h2 class="display" data-k="contact_heading">Contact</h2>
+        <div class="pills pills--one" id="contactLinks"></div>
+      </div>
+      <h2 class="display thanks" data-k="thanks_heading">Thank you</h2>
+    </div>
+  </section>
+
+  <dialog id="modal" aria-labelledby="mTitle">
+    <button class="modal__close" id="mClose" aria-label="Close project details"
+      data-aria-k="modal_close_label">×</button>
+    <section class="project-gallery" aria-label="Project photos">
+      <div class="gallery-track" id="galleryTrack" tabindex="0"></div>
+      <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Previous photo">‹</button>
+      <button class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Next photo">›</button>
+      <div class="gallery-footer">
+        <div class="gallery-dots" id="galleryDots"></div><span id="galleryCount" aria-live="polite"></span>
+      </div>
+    </section>
+    <div class="modal__info">
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div class="tags" id="mTags"></div>
+      <a class="pill pill--fill" id="mLink" target="_blank" rel="noopener" data-k="modal_demo_label">View demo</a>
+      <a class="pill pill--line" id="mGithub" target="_blank" rel="noopener" hidden data-k="github_link_label">Lihat di
+        GitHub</a>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js?v=mobile-title-stack"></script>
+</body>
+
+</html>
