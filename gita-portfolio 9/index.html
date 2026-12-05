@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="preload" as="image" href="images/gita.webp" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -18,8 +17,13 @@
   <section class="slide hero" id="home" data-right="Informatics Education Student">
     <div class="hero__stage">
       <h1 class="hero__word hero__word--fill" data-k="hero_title" aria-label="Portfolio">PORTFOLIO</h1>
-      <img class="hero__photo" data-photo src="images/gita.webp" alt="Gita Cahya" width="700" height="1200"
-        fetchpriority="high" />
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art__ring hero-art__ring--one"></div>
+        <div class="hero-art__ring hero-art__ring--two"></div>
+        <div class="hero-art__orb"></div>
+        <span class="hero-art__spark hero-art__spark--one"></span>
+        <span class="hero-art__spark hero-art__spark--two"></span>
+      </div>
       <span class="hero__word hero__word--outline" aria-hidden="true">PORTFOLIO</span>
     </div>
   </section>
@@ -85,8 +89,12 @@
   <section class="slide contact" id="contact" data-next="#home">
     <div class="main contact__body">
       <div class="split">
-        <h2 class="display" data-k="contact_heading">Contact</h2>
-        <div class="pills pills--one" id="contactLinks"></div>
+        <div class="contact__intro">
+          <h2 class="display" data-k="contact_heading">Contact</h2>
+          <p class="note" data-k="contact_note">Open for collaborations, internships, and a good chat about web, games,
+            and Arduino.</p>
+        </div>
+        <nav class="pills" id="contactLinks" aria-label="Contact links"></nav>
       </div>
       <h2 class="display thanks" data-k="thanks_heading">Thank you</h2>
     </div>

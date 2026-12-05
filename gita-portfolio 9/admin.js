@@ -14,7 +14,8 @@ const FIELDS = [
   ["__group", "Judul dan petunjuk bagian"],
   ["skills_heading", "Judul Tech Stack"], ["skills_note", "Petunjuk Tech Stack"], ["skill_back_label", "Teks tombol kembali dari skill"], ["empty_skill_text", "Teks jika belum ada proyek untuk skill"], ["projects_heading", "Judul bagian proyek"], ["contact_heading", "Judul kontak"], ["thanks_heading", "Judul penutup"], ["modal_demo_label", "Teks tautan demo proyek"], ["github_link_label", "Teks tautan GitHub proyek"], ["modal_close_label", "Label aksesibilitas tombol tutup proyek"], ["next_section_label", "Label aksesibilitas tombol lanjut"],
   ["__group", "Kontak"],
-  ["email", "Alamat email"], ["email_label", "Teks tautan email"], ["instagram", "Tautan Instagram"], ["instagram_label", "Teks tautan Instagram"], ["github", "Tautan GitHub"], ["github_label", "Teks tautan GitHub"], ["linkedin", "Tautan LinkedIn"], ["linkedin_label", "Teks tautan LinkedIn"]
+  ["email", "Alamat email"], ["email_label", "Teks tautan email"], ["instagram", "Tautan Instagram"], ["instagram_label", "Teks tautan Instagram"], ["tiktok", "Tautan TikTok"], ["tiktok_label", "Teks tautan TikTok"], ["github", "Tautan GitHub"], ["github_label", "Teks tautan GitHub"], ["linkedin", "Tautan LinkedIn"], ["linkedin_label", "Teks tautan LinkedIn"],
+  ["cv_url", "Tautan CV (otomatis terisi jika kamu unggah file di bagian CV)"], ["cv_label", "Teks tombol CV"], ["contact_note", "Kalimat singkat di bagian Contact", 1]
 ];
 
 /* shrink images before upload so the site stays fast for visitors */
@@ -71,14 +72,18 @@ if (!c.url || !c.anonKey || !window.supabase) {
     const introPhoto = settings.intro_photo_url == null ? (settings.photo_url || "images/gita.webp") : (settings.intro_photo_url || "images/gita.webp");
     $("#introCurrentPhoto").src = introPhoto;
     $("#introPhotoState").textContent = settings.intro_photo_url ? "Foto khusus Introduction sedang dipakai" : (settings.intro_photo_url == null && settings.photo_url ? "Masih mengikuti foto cover lama" : "Foto bawaan project sedang dipakai");
+    $("#cvState").textContent = settings.cv_url ? "CV sedang dipakai" : "Belum ada CV";
+    $("#cvLink").hidden = !settings.cv_url; if (settings.cv_url) $("#cvLink").href = settings.cv_url;
     $("#ilist").innerHTML = interests.map((x) => `<div class="item"><input class="grow" data-interest-name="${x.id}" value="${esc(x.name)}" aria-label="Interest name"><input type="number" data-interest-order="${x.id}" value="${x.sort_order || 0}" aria-label="Interest order" style="width:76px"><button data-saveinterest="${x.id}">Save</button><button class="ghost" data-delint="${x.id}">Delete</button></div>`).join("");
     $("#slist").innerHTML = skills.map((s) => `<div class="item"><input class="grow" data-skill-name="${s.id}" value="${esc(s.name)}" aria-label="Skill name">
       <select data-skill-level="${s.id}" aria-label="Familiarity label">${["Used in projects", "Learning", "Exploring"].map((v) => `<option ${v === (s.level || "Used in projects") ? "selected" : ""}>${v}</option>`).join("")}</select>
       <select data-size="${s.id}" aria-label="Display size">${[3, 2, 1].map((n) => `<option value="${n}" ${n === (s.size || 2) ? "selected" : ""}>${["", "Small", "Medium", "Big"][n]}</option>`).join("")}</select>
       <input type="number" data-skill-order="${s.id}" value="${s.sort_order || 0}" aria-label="Skill order" style="width:76px"><button data-saveskill="${s.id}">Save</button><button class="ghost" data-delskill="${s.id}">Delete</button></div>`).join("");
-    $("#plist").innerHTML = projects.map((p) => { const gallery = p.gallery_urls?.length ? p.gallery_urls : (p.image_url ? [p.image_url] : []), cover = gallery[0]; return `<div class="item">${cover ? `<img src="${esc(cover)}" alt="">` : "<img alt=''>"}
+    $("#plist").innerHTML = projects.map((p) => {
+      const gallery = p.gallery_urls?.length ? p.gallery_urls : (p.image_url ? [p.image_url] : []), cover = gallery[0]; return `<div class="item">${cover ? `<img src="${esc(cover)}" alt="">` : "<img alt=''>"}
       <div class="grow"><b>${esc(p.name)}</b><small>${gallery.length} foto · ${(p.skills || []).join(", ")}</small></div>
-      <button class="ghost" data-edit="${p.id}">Edit foto &amp; detail</button><button class="ghost" data-del="${p.id}">Hapus proyek</button></div>`; }).join("") || "<p>Belum ada proyek.</p>";
+      <button class="ghost" data-edit="${p.id}">Edit foto &amp; detail</button><button class="ghost" data-del="${p.id}">Hapus proyek</button></div>`;
+    }).join("") || "<p>Belum ada proyek.</p>";
     renderChecks([]);
   }
   const renderChecks = (sel) => ($("#skillChecks").innerHTML = skills.map((s) => `<label><input type="checkbox" value="${esc(s.name)}" ${sel.includes(s.name) ? "checked" : ""}>${esc(s.name)}</label>`).join(""));
@@ -146,6 +151,26 @@ if (!c.url || !c.anonKey || !window.supabase) {
     if (introPreviewUrl) URL.revokeObjectURL(introPreviewUrl); introPreviewUrl = "";
     msg("Foto bawaan dipulihkan khusus untuk Introduction."); refresh();
   };
+  $("#saveCv").onclick = async () => {
+    const f = $("#cvFile").files[0];
+    if (!f) return msg("Pilih file CV (PDF) dulu.", true);
+    if (f.size > 10 * 1024 * 1024) return msg("File CV maksimal 10 MB.", true);
+    try {
+      const path = `cv/cv-${Date.now()}.${(f.name.split(".").pop() || "pdf").toLowerCase()}`;
+      const up = await sb.storage.from("project-images").upload(path, f, { cacheControl: "3600", contentType: f.type || "application/pdf" });
+      if (up.error) return msg(up.error.message, true);
+      const cv_url = sb.storage.from("project-images").getPublicUrl(path).data.publicUrl;
+      const { error } = await sb.from("settings").upsert({ key: "cv_url", value: cv_url });
+      if (error) return msg(error.message, true);
+      $("#cvFile").value = ""; msg("CV tersimpan. Tombol CV di bagian Contact sudah aktif."); refresh();
+    } catch (e) { msg(e.message, true); }
+  };
+  $("#removeCv").onclick = async () => {
+    if (!confirm("Hapus tombol CV dari situs? File lama tetap ada di Storage.")) return;
+    const { error } = await sb.from("settings").upsert({ key: "cv_url", value: "" });
+    if (error) return msg(error.message, true);
+    msg("Tombol CV disembunyikan."); refresh();
+  };
   $("#addInterest").onclick = () => { const n = $("#newInterest").value.trim(); if (n) { $("#newInterest").value = ""; run(sb.from("interests").insert({ name: n, sort_order: interests.length + 1 })); } };
   $("#addSkill").onclick = () => { const n = $("#newSkill").value.trim(); if (n) { $("#newSkill").value = ""; run(sb.from("skills").insert({ name: n, level: $("#newLevel").value, size: +$("#newSize").value, sort_order: skills.length + 1 })); } };
 
@@ -171,9 +196,11 @@ if (!c.url || !c.anonKey || !window.supabase) {
       const projectFolder = `projects/${$("#pname").value.trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project"}`;
       const gallery_urls = [...document.querySelectorAll("#galleryCurrent [data-keep-url]:checked")].map((el) => el.dataset.keepUrl);
       for (const file of files) gallery_urls.push(await upload(sb, file, 1400, false, projectFolder));
-      const row = { name: $("#pname").value.trim(), description: $("#pdesc").value, demo_url: $("#plink").value || null, github_url: $("#pGithub").value || null,
+      const row = {
+        name: $("#pname").value.trim(), description: $("#pdesc").value, demo_url: $("#plink").value || null, github_url: $("#pGithub").value || null,
         gallery_urls, image_url: gallery_urls[0] || null,
-        skills: [...document.querySelectorAll("#skillChecks input:checked")].map((i) => i.value), sort_order: +$("#porder").value || 0 };
+        skills: [...document.querySelectorAll("#skillChecks input:checked")].map((i) => i.value), sort_order: +$("#porder").value || 0
+      };
       const { error } = id ? await sb.from("projects").update(row).eq("id", id) : await sb.from("projects").insert(row);
       if (error) return msg(error.message, true);
       resetForm(); msg("Proyek dan galeri fotonya tersimpan."); refresh();

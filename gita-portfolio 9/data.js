@@ -57,6 +57,11 @@ window.DEFAULTS = {
     instagram_label: "Instagram",
     github_label: "GitHub",
     linkedin_label: "LinkedIn",
+    tiktok_label: "TikTok",
+    cv_label: "Download CV",
+    contact_note: "Open for collaborations, internships, and a good chat about web, games, and Arduino.",
+    tiktok: "",
+    cv_url: "",
     instagram: "https://instagram.com/gittaaccn",
     github: "https://github.com/gitaacahyaaa",
     linkedin: "https://www.linkedin.com/in/ni-luh-gede-gita-cahya-narayani-746859376"

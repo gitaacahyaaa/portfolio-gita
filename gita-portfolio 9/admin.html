@@ -1,133 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin — Gita Cahya</title>
   <meta name="robots" content="noindex" />
   <style>
-    :root { --bg:#181818; --cream:#eadfc6; --line:rgba(234,223,198,.35); }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--cream); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; padding:24px; }
-    main { max-width:1040px; margin:0 auto; }
-    h1,h2 { font-weight:500; margin:0 0 12px; } h1 { font-size:26px; } h2 { font-size:19px; }
-    section { border:1px solid var(--line); padding:20px; margin:0 0 24px; }
-    label { display:block; font-size:13px; margin:12px 0 4px; }
-    input,textarea,select { width:100%; background:transparent; color:var(--cream); border:1px solid var(--line); padding:9px 12px; font:inherit; border-radius:6px; }
-    textarea { min-height:90px; } select { width:auto; }
-    button { background:var(--cream); color:var(--bg); border:0; border-radius:999px; padding:8px 18px; font:inherit; font-weight:500; cursor:pointer; }
-    button.ghost { background:transparent; color:var(--cream); border:1px solid var(--cream); }
-    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
-    .checks { display:flex; flex-wrap:wrap; gap:8px 16px; } .checks label { display:flex; gap:6px; margin:0; align-items:center; }
-    .checks input { width:auto; }
-    .item { display:flex; gap:12px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding:10px 0; }
-    .item img { width:56px; height:38px; object-fit:cover; border-radius:4px; background:#555; }
-    .item .grow { flex:1; min-width:0; } .item small { opacity:.7; display:block; }
-    .item input, .item select { width:auto; max-width:180px; }
-    .gallery-current { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
-    .gallery-current__item { display:flex; align-items:center; gap:9px; border:1px solid var(--line); padding:7px 9px; border-radius:8px; }
-    .gallery-current__item input { width:auto; }
-    .gallery-current__item img { width:64px; height:48px; object-fit:cover; border-radius:4px; background:#555; }
-    .gallery-current__tools { display:grid; grid-template-columns:auto auto; align-items:center; gap:5px; }
-    .gallery-current__tools button { padding:3px 9px; }
-    .gallery-current__tools label { grid-column:1/-1; display:flex; align-items:center; gap:5px; margin:0; font-size:12px; }
-    .gallery-current__tools button:disabled { opacity:.35; cursor:default; }
-    .admin-nav { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px; }
-    .admin-nav a { border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; }
-    .hint { opacity:.74; max-width:70ch; }
-    .photo-preview { display:flex; align-items:center; gap:16px; margin:14px 0; }
-    .photo-preview img { width:92px; height:110px; object-fit:contain; object-position:center; border-radius:8px; background-color:#302e2a; background-image:linear-gradient(45deg,#45423b 25%,transparent 25%),linear-gradient(-45deg,#45423b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#45423b 75%),linear-gradient(-45deg,transparent 75%,#45423b 75%); background-size:12px 12px; background-position:0 0,0 6px,6px -6px,-6px 0; }
-    .photo-preview small { display:block; opacity:.7; }
-    .pending-photos { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
-    .pending-photos img { width:88px; height:66px; object-fit:cover; border-radius:6px; background:#555; }
-    .pending-photos figure { margin:0; font-size:11px; max-width:100px; overflow-wrap:anywhere; }
-    .pending-photos figcaption { margin-top:3px; }
-    .section-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; }
-    .fields-group { margin:22px 0 4px; padding-top:12px; border-top:1px solid var(--line); font-size:14px; font-weight:600; }
-    #msg { min-height:22px; font-size:14px; }
-    [hidden] { display:none !important; }
+    :root {
+      --bg: #181818;
+      --cream: #eadfc6;
+      --line: rgba(234, 223, 198, .35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2 {
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 19px;
+    }
+
+    section {
+      border: 1px solid var(--line);
+      padding: 20px;
+      margin: 0 0 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 12px 0 4px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      font: inherit;
+      border-radius: 6px;
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    select {
+      width: auto;
+    }
+
+    button {
+      background: var(--cream);
+      color: var(--bg);
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .checks label {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      align-items: center;
+    }
+
+    .checks input {
+      width: auto;
+    }
+
+    .item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+    }
+
+    .item img {
+      width: 56px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #555;
+    }
+
+    .item .grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item small {
+      opacity: .7;
+      display: block;
+    }
+
+    .item input,
+    .item select {
+      width: auto;
+      max-width: 180px;
+    }
+
+    .gallery-current {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .gallery-current__item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      border-radius: 8px;
+    }
+
+    .gallery-current__item input {
+      width: auto;
+    }
+
+    .gallery-current__item img {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #555;
+    }
+
+    .gallery-current__tools {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gallery-current__tools button {
+      padding: 3px 9px;
+    }
+
+    .gallery-current__tools label {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .gallery-current__tools button:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    .admin-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 24px;
+    }
+
+    .admin-nav a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+
+    .hint {
+      opacity: .74;
+      max-width: 70ch;
+    }
+
+    .photo-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .photo-preview img {
+      width: 92px;
+      height: 110px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 8px;
+      background-color: #302e2a;
+      background-image: linear-gradient(45deg, #45423b 25%, transparent 25%), linear-gradient(-45deg, #45423b 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #45423b 75%), linear-gradient(-45deg, transparent 75%, #45423b 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+
+    .photo-preview small {
+      display: block;
+      opacity: .7;
+    }
+
+    .pending-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .pending-photos img {
+      width: 88px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #555;
+    }
+
+    .pending-photos figure {
+      margin: 0;
+      font-size: 11px;
+      max-width: 100px;
+      overflow-wrap: anywhere;
+    }
+
+    .pending-photos figcaption {
+      margin-top: 3px;
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .fields-group {
+      margin: 22px 0 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #msg {
+      min-height: 22px;
+      font-size: 14px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <h1>Admin Portofolio Gita</h1>
-  <p class="hint">Kelola foto beranda dan foto proyek di bagian terpisah. Foto proyek hanya masuk ke proyek yang sedang kamu edit.</p>
-  <p id="msg"></p>
+  <main>
+    <h1>Admin Portofolio Gita</h1>
+    <p class="hint">Kelola foto beranda dan foto proyek di bagian terpisah. Foto proyek hanya masuk ke proyek yang
+      sedang kamu edit.</p>
+    <p id="msg"></p>
 
-  <section id="loginBox">
-    <h2>Masuk ke admin</h2>
-    <p class="hint">Gunakan email dan kata sandi akun editor di Supabase → Authentication → Users, bukan kata sandi untuk masuk ke Dashboard Supabase.</p>
-    <label for="email">Email</label><input id="email" type="email" autocomplete="username" />
-    <label for="pass">Kata sandi</label><input id="pass" type="password" autocomplete="current-password" />
-    <div class="row"><button id="loginBtn">Masuk</button></div>
-  </section>
-
-  <div id="app" hidden>
-    <div class="row" style="margin:0 0 20px"><a href="index.html" style="color:inherit">← Lihat situs</a><button class="ghost" id="logoutBtn">Keluar</button></div>
-    <nav class="admin-nav" aria-label="Edit portfolio"><a href="#siteCopy">Teks &amp; halaman</a><a href="#homePhoto">Foto cover &amp; Introduction</a><a href="#interests">Interests</a><a href="#projects">Foto &amp; proyek</a><a href="#skills">Skills</a></nav>
-
-    <section id="siteCopy">
-      <h2>Teks &amp; halaman</h2>
-      <div id="fields"></div>
-      <div class="row"><button id="saveSite">Simpan teks &amp; halaman</button></div>
+    <section id="loginBox">
+      <h2>Masuk ke admin</h2>
+      <p class="hint">Gunakan email dan kata sandi akun editor di Supabase → Authentication → Users, bukan kata sandi
+        untuk masuk ke Dashboard Supabase.</p>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" />
+      <label for="pass">Kata sandi</label><input id="pass" type="password" autocomplete="current-password" />
+      <div class="row"><button id="loginBtn">Masuk</button></div>
     </section>
 
-    <section id="homePhoto">
-      <h2>Foto beranda</h2>
-      <p class="hint">Cover dan Introduction punya foto terpisah. Mengubah satu foto tidak mengubah yang lain. Unggah PNG atau WebP transparan agar latarnya tetap bening; preview kotak-kotak menandakan area transparan.</p>
-      <h3>Foto cover</h3>
-      <div class="photo-preview"><img id="currentPhoto" src="images/gita.webp" width="700" height="1200" alt="Foto cover saat ini"><div><b id="photoState">Foto bawaan project</b><small>Disimpan di Storage → project-images/home/.</small></div></div>
-      <label for="sphoto">Pilih foto cover baru</label><input id="sphoto" type="file" accept="image/*" />
-      <div id="profilePreviewWrap" class="photo-preview" hidden><img id="profilePreview" alt="Preview foto cover yang dipilih"><div><b>Preview foto yang belum disimpan</b><small id="profileFileName"></small></div></div>
-      <div class="row"><button id="savePhoto">Simpan foto cover</button><button class="ghost" id="restoreHomePhoto">Pakai lagi foto cover bawaan</button></div>
-      <h3 style="margin-top:28px">Foto Introduction</h3>
-      <div class="photo-preview"><img id="introCurrentPhoto" src="images/gita.webp" width="700" height="1200" alt="Foto Introduction saat ini"><div><b id="introPhotoState">Foto bawaan project</b><small>Disimpan di Storage → project-images/introduction/.</small></div></div>
-      <label for="introPhoto">Pilih foto Introduction baru</label><input id="introPhoto" type="file" accept="image/*" />
-      <div id="introPreviewWrap" class="photo-preview" hidden><img id="introPreview" alt="Preview foto Introduction yang dipilih"><div><b>Preview foto yang belum disimpan</b><small id="introFileName"></small></div></div>
-      <div class="row"><button id="saveIntroPhoto">Simpan foto Introduction</button><button class="ghost" id="restoreIntroPhoto">Pakai lagi foto Introduction bawaan</button></div>
-    </section>
+    <div id="app" hidden>
+      <div class="row" style="margin:0 0 20px"><a href="index.html" style="color:inherit">← Lihat situs</a><button
+          class="ghost" id="logoutBtn">Keluar</button></div>
+      <nav class="admin-nav" aria-label="Edit portfolio"><a href="#siteCopy">Teks &amp; halaman</a><a
+          href="#homePhoto">Foto cover &amp; Introduction</a><a href="#cvBox">CV</a><a href="#interests">Interests</a><a
+          href="#projects">Foto &amp; proyek</a><a href="#skills">Skills</a></nav>
 
-    <section id="interests">
-      <h2>Label interest</h2>
-      <p class="hint">Label ini mengelilingi judul Introduction. Tambahkan hanya interest yang ingin ditampilkan.</p>
-      <div class="row" style="margin:0 0 8px"><input id="newInterest" placeholder="Tulis interest baru" style="max-width:260px" /><button id="addInterest">Tambah interest</button></div>
-      <div id="ilist"></div>
-    </section>
+      <section id="siteCopy">
+        <h2>Teks &amp; halaman</h2>
+        <div id="fields"></div>
+        <div class="row"><button id="saveSite">Simpan teks &amp; halaman</button></div>
+      </section>
 
-    <section id="projects">
-      <div class="section-title"><h2>Proyek tersimpan</h2><small>Gunakan Edit foto &amp; detail untuk mengatur galeri proyek yang benar.</small></div>
-      <div id="plist"></div>
-    </section>
+      <section id="homePhoto">
+        <h2>Foto beranda</h2>
+        <p class="hint">Cover dan Introduction punya foto terpisah. Mengubah satu foto tidak mengubah yang lain. Unggah
+          PNG atau WebP transparan agar latarnya tetap bening; preview kotak-kotak menandakan area transparan.</p>
+        <h3>Foto cover</h3>
+        <div class="photo-preview"><img id="currentPhoto" src="images/gita.webp" width="700" height="1200"
+            alt="Foto cover saat ini">
+          <div><b id="photoState">Foto bawaan project</b><small>Disimpan di Storage → project-images/home/.</small>
+          </div>
+        </div>
+        <label for="sphoto">Pilih foto cover baru</label><input id="sphoto" type="file" accept="image/*" />
+        <div id="profilePreviewWrap" class="photo-preview" hidden><img id="profilePreview"
+            alt="Preview foto cover yang dipilih">
+          <div><b>Preview foto yang belum disimpan</b><small id="profileFileName"></small></div>
+        </div>
+        <div class="row"><button id="savePhoto">Simpan foto cover</button><button class="ghost"
+            id="restoreHomePhoto">Pakai lagi foto cover bawaan</button></div>
+        <h3 style="margin-top:28px">Foto Introduction</h3>
+        <div class="photo-preview"><img id="introCurrentPhoto" src="images/gita.webp" width="700" height="1200"
+            alt="Foto Introduction saat ini">
+          <div><b id="introPhotoState">Foto bawaan project</b><small>Disimpan di Storage →
+              project-images/introduction/.</small></div>
+        </div>
+        <label for="introPhoto">Pilih foto Introduction baru</label><input id="introPhoto" type="file"
+          accept="image/*" />
+        <div id="introPreviewWrap" class="photo-preview" hidden><img id="introPreview"
+            alt="Preview foto Introduction yang dipilih">
+          <div><b>Preview foto yang belum disimpan</b><small id="introFileName"></small></div>
+        </div>
+        <div class="row"><button id="saveIntroPhoto">Simpan foto Introduction</button><button class="ghost"
+            id="restoreIntroPhoto">Pakai lagi foto Introduction bawaan</button></div>
+      </section>
 
-    <section id="projectEditor">
-      <h2 id="formTitle">Tambah proyek baru</h2>
-      <input type="hidden" id="pid" />
-      <label for="pname">Nama proyek</label><input id="pname" />
-      <label for="pdesc">Deskripsi proyek</label><textarea id="pdesc"></textarea>
-      <label for="plink">Tautan demo (opsional)</label><input id="plink" type="url" placeholder="https://..." />
-      <label for="pGithub">Tautan GitHub (opsional)</label><input id="pGithub" type="url" placeholder="https://github.com/username/repository" />
-      <p class="hint">Foto di bawah ini hanya untuk proyek yang sedang dibuka. Pilih proyek yang benar dulu, lalu cek preview dan klik simpan. Foto beranda tidak berubah. File masuk ke Storage → project-images/projects/nama-proyek/.</p>
-      <label>Foto yang sudah tersimpan (centang untuk tetap memakai)</label>
-      <small class="hint">Jika centang dilepas lalu disimpan, foto hanya dilepas dari proyek ini—file aslinya tetap aman di Storage.</small>
-      <div id="galleryCurrent" class="gallery-current"></div>
-      <label for="pfile">Tambahkan foto ke galeri proyek ini</label><input id="pfile" type="file" accept="image/*" multiple />
-      <div id="pendingPhotos" class="pending-photos"></div>
-      <label>Skill yang dipakai</label><div class="checks" id="skillChecks"></div>
-      <label for="porder">Urutan tampil (angka kecil lebih dulu)</label><input id="porder" type="number" value="0" />
-      <div class="row"><button id="saveBtn">Simpan proyek &amp; foto</button><button class="ghost" id="resetBtn">Batal / proyek baru</button></div>
-    </section>
+      <section id="cvBox">
+        <h2>CV</h2>
+        <p class="hint">Unggah CV (PDF, maks. 10 MB). Tombol CV muncul otomatis di bagian Contact. Bisa juga tempel link
+          sendiri (mis. Google Drive) di kolom &ldquo;Tautan CV&rdquo; pada Teks &amp; halaman.</p>
+        <p><b id="cvState">Belum ada CV</b> · <a id="cvLink" href="#" target="_blank" rel="noopener"
+            style="color:inherit" hidden>Lihat CV saat ini</a></p>
+        <label for="cvFile">Pilih file CV</label><input id="cvFile" type="file"
+          accept="application/pdf,.pdf,.doc,.docx" />
+        <div class="row"><button id="saveCv">Simpan CV</button><button class="ghost" id="removeCv">Sembunyikan tombol
+            CV</button></div>
+      </section>
 
-    <section id="skills">
-      <h2>Tech Stack</h2>
-      <p class="hint">Skill yang tampil di beranda. Label menjelaskan tingkat familiaritas, bukan nilai.</p>
-      <div class="row" style="margin:0 0 8px"><input id="newSkill" placeholder="Nama skill baru" style="max-width:260px" /><select id="newLevel"><option>Used in projects</option><option>Learning</option><option>Exploring</option></select><select id="newSize"><option value="3">Besar</option><option value="2" selected>Sedang</option><option value="1">Kecil</option></select><button id="addSkill">Tambah skill</button></div>
-      <div id="slist"></div>
-    </section>
-  </div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="admin.js"></script>
+      <section id="interests">
+        <h2>Label interest</h2>
+        <p class="hint">Label ini mengelilingi judul Introduction. Tambahkan hanya interest yang ingin ditampilkan.</p>
+        <div class="row" style="margin:0 0 8px"><input id="newInterest" placeholder="Tulis interest baru"
+            style="max-width:260px" /><button id="addInterest">Tambah interest</button></div>
+        <div id="ilist"></div>
+      </section>
+
+      <section id="projects">
+        <div class="section-title">
+          <h2>Proyek tersimpan</h2><small>Gunakan Edit foto &amp; detail untuk mengatur galeri proyek yang
+            benar.</small>
+        </div>
+        <div id="plist"></div>
+      </section>
+
+      <section id="projectEditor">
+        <h2 id="formTitle">Tambah proyek baru</h2>
+        <input type="hidden" id="pid" />
+        <label for="pname">Nama proyek</label><input id="pname" />
+        <label for="pdesc">Deskripsi proyek</label><textarea id="pdesc"></textarea>
+        <label for="plink">Tautan demo (opsional)</label><input id="plink" type="url" placeholder="https://..." />
+        <label for="pGithub">Tautan GitHub (opsional)</label><input id="pGithub" type="url"
+          placeholder="https://github.com/username/repository" />
+        <p class="hint">Foto di bawah ini hanya untuk proyek yang sedang dibuka. Pilih proyek yang benar dulu, lalu cek
+          preview dan klik simpan. Foto beranda tidak berubah. File masuk ke Storage →
+          project-images/projects/nama-proyek/.</p>
+        <label>Foto yang sudah tersimpan (centang untuk tetap memakai)</label>
+        <small class="hint">Jika centang dilepas lalu disimpan, foto hanya dilepas dari proyek ini—file aslinya tetap
+          aman di Storage.</small>
+        <div id="galleryCurrent" class="gallery-current"></div>
+        <label for="pfile">Tambahkan foto ke galeri proyek ini</label><input id="pfile" type="file" accept="image/*"
+          multiple />
+        <div id="pendingPhotos" class="pending-photos"></div>
+        <label>Skill yang dipakai</label>
+        <div class="checks" id="skillChecks"></div>
+        <label for="porder">Urutan tampil (angka kecil lebih dulu)</label><input id="porder" type="number" value="0" />
+        <div class="row"><button id="saveBtn">Simpan proyek &amp; foto</button><button class="ghost" id="resetBtn">Batal
+            / proyek baru</button></div>
+      </section>
+
+      <section id="skills">
+        <h2>Tech Stack</h2>
+        <p class="hint">Skill yang tampil di beranda. Label menjelaskan tingkat familiaritas, bukan nilai.</p>
+        <div class="row" style="margin:0 0 8px"><input id="newSkill" placeholder="Nama skill baru"
+            style="max-width:260px" /><select id="newLevel">
+            <option>Used in projects</option>
+            <option>Learning</option>
+            <option>Exploring</option>
+          </select><select id="newSize">
+            <option value="3">Besar</option>
+            <option value="2" selected>Sedang</option>
+            <option value="1">Kecil</option>
+          </select><button id="addSkill">Tambah skill</button></div>
+        <div id="slist"></div>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
 </body>
+
 </html>

@@ -121,8 +121,13 @@ loadData().then((d) => {
     if (selectedSkill) { showSkill(selectedSkill.name); document.title = `${selectedSkill.name} — ${S.name}`; }
     else { $("#skName").textContent = "Skill not found"; $("#skList").innerHTML = `<p class="empty">Return to the Tech Stack and choose a skill.</p>`; }
   }
-  const links = [[S.email_label || "Email", S.email && "mailto:" + S.email], [S.instagram_label || "Instagram", S.instagram], [S.github_label || "GitHub", S.github], [S.linkedin_label || "LinkedIn", S.linkedin]].filter((x) => x[1]);
-  if ($("#contactLinks")) $("#contactLinks").innerHTML = links.map(([l, h], i) => `<a class="pill ${i % 2 ? "pill--fill" : "pill--line"}" href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`).join("");
+  const links = [
+    [S.email_label || "Email", S.email && "mailto:" + S.email],
+    [S.instagram_label || "Instagram", S.instagram], [S.tiktok_label || "TikTok", S.tiktok],
+    [S.github_label || "GitHub", S.github], [S.linkedin_label || "LinkedIn", S.linkedin],
+    [S.cv_label || "Download CV", S.cv_url]
+  ].filter((x) => x[1]);
+  if ($("#contactLinks")) $("#contactLinks").innerHTML = links.map(([l, h], i) => `<a class="pill ${i % 2 ? "pill--fill" : "pill--line"}" href="${esc(h)}" ${h.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${esc(l)}</a>`).join("");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".skill-reel__track").forEach((el) => { el.style.animation = "none"; });
   fitHero();
 });
@@ -143,33 +148,3 @@ function fitHero() {
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitHero);
 addEventListener("resize", fitHero);
-
-/* Hold the first scroll while the portrait rises into view. */
-const heroPhoto = $(".hero__photo");
-const portraitScrollLock = document.documentElement;
-let portraitIsRevealing = false;
-function revealPortraitBeforeScroll(event) {
-  if (portraitIsRevealing) {
-    if (event.cancelable) event.preventDefault();
-    return;
-  }
-  portraitIsRevealing = true;
-  if (event.cancelable) event.preventDefault();
-  heroPhoto?.classList.add("is-visible");
-  setTimeout(() => {
-    portraitScrollLock.classList.remove("portrait-pending");
-    removeEventListener("wheel", revealPortraitBeforeScroll, true);
-    removeEventListener("touchmove", revealPortraitBeforeScroll, true);
-    removeEventListener("keydown", handlePortraitKeydown, true);
-  }, 2000);
-}
-function handlePortraitKeydown(event) {
-  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) revealPortraitBeforeScroll(event);
-}
-if (window.scrollY > 0) heroPhoto?.classList.add("is-visible");
-else {
-  portraitScrollLock.classList.add("portrait-pending");
-  addEventListener("wheel", revealPortraitBeforeScroll, { capture: true, passive: false });
-  addEventListener("touchmove", revealPortraitBeforeScroll, { capture: true, passive: false });
-  addEventListener("keydown", handlePortraitKeydown, true);
-}
